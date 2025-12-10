@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>SEITHI X-TAMILNADU UNLIMITED NEWS NETWORK</title>
+
+<link rel="icon" href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+  <!-- Background circle -->
+  <circle cx='16' cy='16' r='16' fill='red'/>
+  <!-- White stylized X -->
+  <line x1='10' y1='10' x2='22' y2='22' stroke='white' stroke-width='3'/>
+  <line x1='22' y1='10' x2='10' y2='22' stroke='white' stroke-width='3'/>
+</svg>">
+
+<style>
+:root{
+  --bg:#0b0f14;
+  --fg:#e9eef6;
+  --card:#141a22;
+  --accent:#ff2d2d;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:"Inter",Arial,sans-serif;
+  overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+  padding:20px 16px;
+  text-align:center;
+  position:sticky;
+  top:0;
+  backdrop-filter:blur(12px);
+  background:rgba(0,0,0,0.35);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  z-index:10;
+}
+
+/* SEITHI X TITLE */
+.title{
+  font-size:42px;
+  font-weight:900;
+  letter-spacing:-1.5px;
+  display:inline-block;
+  position:relative;
+  background: linear-gradient(90deg, #ffffff, #ffffff, #ffffff, #ff2d2d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 100%;
+  animation:shine 3s linear infinite;
+}
+.title .redX{
+  color:var(--accent);
+  -webkit-text-fill-color: var(--accent);
+}
+
+/* Shine animation for title */
+@keyframes shine{
+  0%{background-position:200% 0;}
+  100%{background-position:-200% 0;}
+}
+
+/* PROFESSIONAL TEXT BELOW TITLE */
+#subtitleAnim{
+  font-weight:800;
+  font-size:16px;
+  display:block;
+  text-transform:uppercase;
+  margin-top:6px;
+  background: linear-gradient(90deg, #ff2d2d, #ff9f2d, #2d9fff, #ff2d2d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation:shineText 4s linear infinite;
+}
+
+/* Shine animation for subtitle */
+@keyframes shineText{
+  0%{background-position:200% 0;}
+  100%{background-position:-200% 0;}
+}
+
+/* SEITHI X below right side professional Nishiv */
+#nishiv{
+  display:block;
+  font-size:14px;
+  font-weight:700;
+  text-align:right;
+  margin-top:-20px;
+  color:#ffffff;
+}
+
+/* BREAKING NEWS TICKER */
+#ticker{
+  margin-top:8px;
+  font-size:14px;
+  font-weight:700;
+  color:var(--accent);
+  overflow:hidden;
+  white-space:nowrap;
+  text-transform:uppercase;
+}
+#ticker span{
+  display:inline-block;
+  padding-left:100%;
+  animation:scroll 12s linear infinite;
+}
+@keyframes scroll{
+  0%{transform:translateX(0%);}
+  100%{transform:translateX(-100%);}
+}
+
+/* CHANNEL BUTTONS */
+nav{
+  display:flex;
+  gap:10px;
+  padding:16px;
+  overflow-x:auto;
+  backdrop-filter:blur(12px);
+  background:rgba(0,0,0,0.35);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+nav button{
+  background:var(--card);
+  border:none;
+  padding:10px 16px;
+  border-radius:10px;
+  color:var(--fg);
+  cursor:pointer;
+  font-weight:700;
+  white-space:nowrap;
+}
+nav button.active{
+  background:var(--accent);
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  gap:12px;
+  padding:10px 16px 30px;
+  grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+}
+.card{
+  background:var(--card);
+  border-radius:12px;
+  overflow:hidden;
+  position:relative;
+}
+.card iframe{
+  width:100%;
+  height:200px;
+  border:0;
+  background:#000;
+}
+
+/* OVERLAY BADGE */
+.badge{
+  position:absolute;
+  top:8px;
+  left:8px;
+  background:var(--accent);
+  color:#fff;
+  padding:2px 6px;
+  font-size:10px;
+  font-weight:700;
+  border-radius:4px;
+  z-index:5;
+}
+
+/* FOOTER */
+footer{
+  padding:18px;
+  text-align:center;
+  font-size:12px;
+  color:#7c8793;
+  border-top:1px solid rgba(255,255,255,0.05);
+}
+
+/* SUBSCRIBE BUTTON */
+#subscribeBtn{
+  margin-top:6px;
+  padding:8px 16px;
+  background:var(--accent);
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  font-weight:700;
+  cursor:pointer;
+}
+#subscribeBtn:hover{
+  opacity:0.8;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title">SEITHI <span class="redX">X</span></div>
+  <span id="subtitleAnim">TAMILNADU UNLIMITED NEWS NETWORK #NISHIV</span>
+  <div id="ticker"><span>BREAKING NEWS: STAY TUNED FOR LATEST UPDATES FROM TAMIL NADU CHANNELS!</span></div>
+</header>
+
+<nav id="tabs"></nav>
+
+<div id="videos"></div>
+
+<footer>
+  © 2025 SEITHI X — All Rights Reserved<br>
+  <button id="subscribeBtn">Subscribe</button>
+</footer>
+
+<script>
+const channels = [
+  { name:"Sun News", playlist:"UUYlh4lH762HvHt6mmiecyWQ" },
+  { name:"Puthiya Thalaimurai", playlist:"UUmyKnNRH0wH-r8I-ceP-dsg" },
+  { name:"Thanthi TV", playlist:"UU-JFyL0zDFOsPMpuWu39rPA" },
+  { name:"News18 Tamil Nadu", playlist:"UUat88i6_rELqI_prwvjspRA" },
+  { name:"Polimer News", playlist:"UU8Z-VjXBtDJTvq6aqkIskPg" }
+];
+
+let current = 0;
+
+function loadTabs(){
+  const nav=document.getElementById("tabs");
+  channels.forEach((ch,i)=>{
+    const btn=document.createElement("button");
+    btn.textContent = ch.name;
+    if(i===0) btn.classList.add("active");
+    btn.onclick=()=>switchChannel(i);
+    nav.appendChild(btn);
+  });
+}
+
+function switchChannel(i){
+  current=i;
+  document.querySelectorAll("nav button").forEach((b,x)=>{
+    b.classList.toggle("active", x===i);
+  });
+  loadVideos();
+}
+
+function loadVideos(){
+  const box=document.getElementById("videos");
+  box.innerHTML="";
+  const grid=document.createElement("div");
+  grid.className="grid";
+
+  const p=channels[current].playlist;
+
+  for(let index=1; index<=5; index++){
+    const card=document.createElement("div");
+    card.className="card";
+
+    const iframe=document.createElement("iframe");
+    iframe.src=`https://www.youtube.com/embed/?list=${p}&index=${index}&autoplay=${index===1?1:0}`;
+    iframe.allow="accelerometer;autoplay;encrypted-media;gyroscope;picture-in-picture";
+    iframe.loading="lazy";
+
+    if(index===1){
+      const badge=document.createElement("div");
+      badge.className="badge";
+      badge.textContent="Latest";
+      card.appendChild(badge);
+    }
+
+    card.appendChild(iframe);
+    grid.appendChild(card);
+  }
+
+  box.appendChild(grid);
+}
+
+/* SUBSCRIBE BUTTON */
+document.getElementById("subscribeBtn").onclick = function(){
+  window.open("https://youtube.com/@nishiv_official?si=BGbNMJgGmtzcupBy","_blank");
+};
+
+loadTabs();
+loadVideos();
+</script>
+
+</body>
+</html>
